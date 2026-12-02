@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLFQ CPU Scheduling Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>MLFQ <span>CPU Scheduler</span></h1>
+            <p>Multilevel Feedback Queue Scheduling Simulator</p>
+        </div>
+        <div class="status"><span></span> C Backend Connected</div>
+    </header>
+
+    <main class="container">
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Process Configuration</h2>
+                    <p>Add processes and run the scheduling algorithm.</p>
+                </div>
+                <button id="addProcess" class="secondary">+ Add Process</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Process</th>
+                            <th>Arrival Time</th>
+                            <th>Burst Time</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="processRows"></tbody>
+                </table>
+            </div>
+
+            <div class="actions">
+                <button id="runButton" class="primary">Run MLFQ Scheduler</button>
+                <button id="resetButton" class="secondary">Reset</button>
+                <span id="message"></span>
+            </div>
+        </section>
+
+        <!-- CPU AND AVERAGE PERFORMANCE METRICS -->
+        <section class="metrics">
+
+            <article class="metric-card">
+                <p>CPU Utilization</p>
+                <h2 id="utilization">—</h2>
+            </article>
+
+            <article class="metric-card">
+                <p>CPU Busy Time</p>
+                <h2 id="busy">—</h2>
+            </article>
+
+            <article class="metric-card">
+                <p>CPU Idle Time</p>
+                <h2 id="idle">—</h2>
+            </article>
+
+            <article class="metric-card">
+                <p>Total Elapsed Time</p>
+                <h2 id="elapsed">—</h2>
+            </article>
+
+            <article class="metric-card">
+                <p>Average Waiting Time</p>
+                <h2 id="avgWaiting">—</h2>
+            </article>
+
+            <article class="metric-card">
+                <p>Average Turnaround Time</p>
+                <h2 id="avgTurnaround">—</h2>
+            </article>
+
+            <article class="metric-card">
+                <p>Average Response Time</p>
+                <h2 id="avgResponse">—</h2>
+            </article>
+
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Priority Queues</h2>
+                    <p>Queue levels and scheduling policies</p>
+                </div>
+                <span class="tag">Aging: 20 ms</span>
+            </div>
+
+            <div class="queue-grid">
+                <article class="queue-card q0">
+                    <h3>Q0 <span>Highest Priority</span></h3>
+                    <p>Round Robin · 4 ms</p>
+                    <div id="queue0" class="queue-processes">No execution data</div>
+                </article>
+
+                <article class="queue-card q1">
+                    <h3>Q1 <span>Medium Priority</span></h3>
+                    <p>Round Robin · 8 ms</p>
+                    <div id="queue1" class="queue-processes">No execution data</div>
+                </article>
+
+                <article class="queue-card q2">
+                    <h3>Q2 <span>Lowest Priority</span></h3>
+                    <p>FCFS</p>
+                    <div id="queue2" class="queue-processes">No execution data</div>
+                </article>
+            </div>
+
+            <p class="hint">
+                Queue cards show processes that actually received CPU time
+                at each level, not a live snapshot of the internal ready queues.
+            </p>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Gantt Chart</h2>
+                    <p>Actual CPU execution timeline returned by the C scheduler</p>
+                </div>
+
+                <button id="playButton" class="secondary" disabled>
+                    ▶ Play Animation
+                </button>
+            </div>
+
+            <div id="gantt" class="gantt">
+                Run the scheduler to generate the Gantt chart.
+            </div>
+
+            <div id="timeline" class="timeline"></div>
+            <div id="playStatus" class="hint"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Process Performance Report</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PID</th>
+                            <th>AT</th>
+                            <th>BT</th>
+                            <th>CT</th>
+                            <th>TAT</th>
+                            <th>WT</th>
+                            <th>RT</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultsRows">
+                        <tr>
+                            <td colspan="8">No results yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Scheduling Events</h2>
+
+            <div id="events" class="events">
+                Events will appear after scheduling.
+            </div>
+        </section>
+
+        <footer>
+            MLFQ CPU Scheduling Simulator · C · Node.js · HTML · CSS · JavaScript
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

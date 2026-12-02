@@ -1,0 +1,24 @@
+
+# Compiled executables
+mlfq
+mlfq_api
+test_scheduler
+test_aging
+test_scheduler_san
+test_aging_san
+
+# Object files
+*.o
+
+# Node.js dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Temporary test outputs
+*.tmp

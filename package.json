@@ -1,0 +1,19 @@
+{
+  "name": "mlfq_cpu_scheduling",
+  "version": "1.0.0",
+  "description": "## 1. Project Overview",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
