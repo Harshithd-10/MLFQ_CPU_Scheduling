@@ -119,7 +119,8 @@ MLFQ_CPU_Scheduling/
 Open the project directory:
 
 ```bash
-cd /mnt/c/Users/Dell/OneDrive/Desktop/MLFQ_CPU_Scheduling
+git clone https://github.com/Harshithd-10/MLFQ_CPU_Scheduling.git
+cd MLFQ_CPU_Scheduling
 ```
 
 Compile the project:
